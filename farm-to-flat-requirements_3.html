@@ -138,8 +138,10 @@
   .dec code{font-family:var(--mono);font-size:11.5px;color:var(--brinjal)}
   .dec b{font-size:14.5px;font-weight:500;color:var(--ink);display:block}
   .dec small{font-size:12.5px;color:var(--muted);display:block;margin-top:3px}
-  .dec span{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;padding-top:2px}
-  .dec.closed b,.dec.closed small{text-decoration:line-through;color:var(--rule-2)}
+  .dec > span{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;padding-top:2px}
+  .dec.closed .q{text-decoration:line-through;color:var(--muted)}
+  .dec.closed small{text-decoration:line-through;color:var(--muted)}
+  .dec b .q{display:block;font-family:var(--body);font-size:14.5px;font-weight:500;color:var(--ink);text-transform:none;letter-spacing:0}
   .dec.closed code{color:var(--rule-2)}
 
   .split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0}
@@ -225,6 +227,27 @@
   .recaprow span{font-size:13.5px;color:var(--ink-2)}
   .recaprow a{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--field);text-decoration:none;border-bottom:1px solid var(--field-lt)}
   .recaprow a:hover{border-bottom-color:var(--field)}
+  .rel{display:flex;align-items:baseline;gap:14px;border-top:2px solid var(--ink);padding-top:14px;margin:46px 0 18px;flex-wrap:wrap}
+  .rel b{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}
+  .rel span{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .rel .tagd{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;background:var(--brinjal);color:#fff;padding:3px 8px;border-radius:2px}
+  .frow{display:grid;grid-template-columns:1fr 128px;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:start}
+  .frow b{font-size:15px;font-weight:600;display:block;margin-bottom:4px}
+  .frow p{font-size:13.5px;margin:0;color:var(--ink-2);max-width:none}
+  .tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 6px;border-radius:2px;justify-self:start;line-height:1.35}
+  .ovrow .tag{white-space:normal;text-align:left}
+  .frow .tag{white-space:nowrap}
+  .tag.new,.tag.gap{background:var(--brinjal-lt);color:var(--brinjal)}
+  .tag.conflict{background:var(--amber-lt);color:var(--amber)}
+  .tag.extend,.tag.same{background:var(--field-lt);color:var(--field)}
+  .ov{border-top:1px solid var(--rule);margin:18px 0}
+  .ovrow{display:grid;grid-template-columns:170px 152px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
+  .ovrow b{font-size:14.5px;font-weight:600}
+  .ovrow span{font-size:13.5px;color:var(--ink-2)}
+  .answered{opacity:.78}
+  .ans{font-family:var(--mono);font-size:11px;color:var(--field);letter-spacing:.02em;display:block;margin-top:6px;text-decoration:none!important;opacity:1}
+  .dec.closed .ans{text-decoration:none!important;color:var(--field);font-weight:500}
+  
   .callout{background:var(--brinjal-lt);border-left:2px solid var(--brinjal);padding:16px 20px;margin:22px 0;max-width:64ch}
   .callout p{margin:0;color:var(--ink);font-size:14.5px}
   .callout b{color:var(--brinjal)}
@@ -240,7 +263,7 @@
     .split{grid-template-columns:1fr}
     .screenrow{grid-template-columns:1fr;gap:3px}
     .stackrow,.escrow{grid-template-columns:1fr;gap:3px}
-    .recaprow,.cmprow{grid-template-columns:1fr;gap:4px}
+    .recaprow,.cmprow,.frow,.ovrow{grid-template-columns:1fr;gap:5px}
     table{font-size:13px}
     td,th{padding-right:8px}
     .chan-top b{font-size:19px}
@@ -258,7 +281,7 @@
     .req{grid-template-columns:1fr;gap:4px}
     .req .pri{margin-top:4px}
     .dec{grid-template-columns:22px 1fr;gap:10px}
-    .dec code,.dec span,.dec b{grid-column:2}
+    .dec code,.dec > span,.dec b{grid-column:2}
     .dec b{min-width:0}
     .step{grid-template-columns:26px 1fr;gap:10px}
     .step span{grid-column:2}
@@ -291,7 +314,7 @@
 
       <div class="callout"><p><b>Revised after the 21 August review.</b> The structure, roles, order journey and aggregation design were accepted unchanged. Five gaps were found, four of them affecting money directly — consumables costing, stock limits, premium delivery, SLA escalation and support. They are marked <span class="new">new</span> below.</p></div>
 
-      <a class="jump" href="#s-new"><em>&#8595;</em><div>Everything new in this revision<br><span>Marketing · offers · the five product additions</span></div></a>
+      <a class="jump" href="#s-new"><em>&#8595;</em><div>Everything new — 1.0 and 2.0<br><span>26 Aug call · operating model · marketing · overlap check</span></div></a>
 
       <div class="metrics" id="metrics"></div>
       <p style="font-size:12.5px;color:var(--muted);margin-top:12px">Requirement IDs are stable. Quote them in test cases, defect reports and change requests.</p>
@@ -492,7 +515,7 @@
 
     <section id="s-open">
       <div class="sechead"><em>13</em><div><h2>Still open</h2><div class="sub">Tick each as it closes — the rail keeps score</div></div></div>
-      <p>Sixteen questions were raised in discovery and left unanswered. Each one changes scope, cost or schedule, so the freeze is not real until they close. The owner named against each is responsible for deciding, not for discussing.</p>
+      <p>Thirty decisions now. The 26 August call closed seven of them outright — those are ticked and show their answer — and raised five new ones. Each remaining one changes scope, cost or schedule, so the freeze is not real until they close. The owner named against each is responsible for deciding, not for discussing.</p>
       <div id="decisions"></div>
       <div class="callout" id="freezeNote"><p><b>Not yet frozen.</b> Close every decision above and this document can be signed. Until then, estimates are provisional.</p></div>
     </section>
@@ -504,10 +527,14 @@
 
 
     <section id="s-new">
-      <div class="sechead"><em>15</em><div><h2>Everything new, in one place</h2><div class="sub">For review by the investor and the person setting this up</div></div></div>
-      <p class="lead">Two things have never been presented: how we get our first customers, and what we offer them to start. Both are below, with real numbers. Underneath that is a one-line recap of the five product changes made on 21 August, each linking back to its full detail.</p>
+      <div class="sechead"><em>15</em><div><h2>What's new</h2><div class="sub">Release 1.0 from 21 August · Release 2.0 from 26 August · then the overlap check</div></div></div>
+      <p class="lead">Everything added since the first draft, gathered here rather than scattered. Release 1.0 came out of the 21 August review. Release 2.0 came out of the 26 August call and is the larger of the two — it changes how the business actually runs, not only what the software does.</p>
+      <p>The last part checks the two against each other: what 2.0 confirms, what it widens, what it contradicts, and the one thing neither has modelled.</p>
 
-      <h3>A. How we get the first customers</h3>
+      <div class="rel"><b>Release 1.0</b><span>21 August review</span></div>
+      <p>Five product changes, plus the first pass at marketing and offers. The five are detailed in full earlier in this document; the marketing and promotion work below was drafted from that discussion and has since been overtaken in places by 2.0.</p>
+
+      <h3>A. How we get the first customers <span style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em">— SUPERSEDED IN PART BY 2.5</span></h3>
       <p>The delivery model only works at ten orders inside one gate. So the question is not "how do we reach Hyderabad" — it is "how do we get ten households in <em>one</em> community ordering on the same day." That is a very different, and much cheaper, marketing problem.</p>
       <p>Four channels, in the order we would actually use them. The numbers assume a single community of roughly 1,000 flats with 900 occupied.</p>
       <div id="channels"></div>
@@ -517,7 +544,7 @@
       <div class="flow" id="mktseq"></div>
       <div class="callout"><p><b>Total to open one community: roughly ₹8,000.</b> One stall at ₹5,000, one leaflet drop at ₹3,000, WhatsApp free. If that produces 45–70 first orders, we are paying about ₹120–₹180 to acquire a household. The second community costs the same, and the fifth costs the same — this does not get cheaper with scale, which is why the association partnership matters.</p></div>
 
-      <h3>B. What we offer to start</h3>
+      <h3>B. What we offer to start <span style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em">— EXTENDED BY 2.6</span></h3>
       <p>Five options were considered. They are not equal, and one of them would lose money on every order it brought in.</p>
       <div id="promos"></div>
 
@@ -534,9 +561,49 @@
       <div id="promoneeds"></div>
       <p style="font-size:13.5px;color:var(--muted)">This is now <b>OQ-26</b>: how much promotion capability goes into Phase 1. The Block unlock offer is the one that genuinely needs building, because it is automatic and conditional. The rest can run on configuration we already have.</p>
 
-      <h3>C. The five product changes, recapped</h3>
+      <h3>C. The five product changes of 1.0, recapped</h3>
       <p>Each of these was added on 21 August and appears in full detail earlier in this document. This is the short version.</p>
       <div class="recap" id="recap"></div>
+
+      <div class="rel"><b>Release 2.0</b><span>26 August call</span><span class="tagd">Larger change</span></div>
+      <p class="lead">This call changed the operating model, not just the feature list. Three delivery days instead of seven, a firm ₹500 basket minimum, a margin that is half what was previously assumed, and a physical stall inside the community that nothing in the software currently accounts for.</p>
+
+      <h3>2.1 How the business actually runs</h3>
+      <div id="r2ops"></div>
+
+      <h3>2.2 Money — the corrections</h3>
+      <p>The margin numbers moved a long way, and in the wrong direction for comfort. 1.0 was modelled on 10% for vegetables and 30% for meat. 2.0 puts it at two to five percent, scaling <em>inversely</em> with price, on a cost base that is now wider.</p>
+      <div id="r2money"></div>
+      <div class="callout"><p><b>Every margin figure shown earlier in this document assumes 1.0 rates.</b> At 2–5% on a loaded cost base, the consumables finding from 1.0 becomes sharper, not softer — a ₹1.00 packet cost against a 5% margin on a ₹10 product is already a loss before the van moves.</p></div>
+
+      <h3>2.3 Handover, proof and returns</h3>
+      <p>The doorstep became the quality gate. Two OTPs bracket the handover, and the customer is told to inspect before closing it.</p>
+      <div id="r2del"></div>
+
+      <h3>2.4 Catalog and the control panel</h3>
+      <div id="r2cat"></div>
+
+      <h3>2.5 Marketing — the full picture</h3>
+      <p>Six channels were costed, and they were explicitly ranked. Stalls lead, digital follows. The reason given for that order is a real constraint rather than a preference.</p>
+      <div id="r2mkt"></div>
+      <div class="callout"><p><b>Why digital comes second.</b> Paid advertising can target a city or an area. It cannot target one gated community — and one gated community is the entire unit of this business. Spend outside the serviceable radius is spend on people who cannot order. A stall is crude by comparison, and lands squarely on the 900 households that matter.</p></div>
+
+      <h3>What the stall actually has to earn</h3>
+      <p>₹6,000 a week for stall space is the largest fixed cost discussed, and it deserves testing against the 5% margin before it is committed to. For a single community:</p>
+      <div class="ledger" id="stallmath"></div>
+      <div class="callout"><p><b>Eighty-four orders every delivery day, from 900 flats, purely to cover the stall.</b> That is about 9% of the community ordering on every single delivery day before the business earns anything — against a viability threshold of ten orders set in 1.0. Either the fee is launch-only, or it becomes a revenue share, or the margin cannot be 5%. This is <b>OQ-29</b> and it is the most consequential open number in the document.</p></div>
+
+      <h3>2.6 Promotions</h3>
+      <div id="r2promo"></div>
+
+      <h3>2.7 Getting to launch</h3>
+      <p>Groundwork before selling. Deliveries targeted for September–October, on the three-day rhythm.</p>
+      <div class="flow" id="r2launch"></div>
+
+      <div class="rel"><b>Overlap check</b><span>1.0 measured against 2.0</span></div>
+      <p>What the second call confirmed, what it widened, what it contradicts — and the one thing neither release has modelled.</p>
+      <div class="ov" id="overlap"></div>
+      <div class="callout"><p><b>Three things need resolving before the build continues.</b> The margin correction invalidates the pricing illustrations shown earlier. The three-day delivery rhythm reshapes the slot engine's calendar. And the community stall is a whole second sales channel — with its own stock, pricing and cash reconciliation — that appears nowhere in the 185 requirements.</p></div>
     </section>
 
     <footer>Farm-to-Flat · Software Requirements Specification v1.1 · Draft for requirement freeze · Confidential</footer>
@@ -823,6 +890,8 @@ const DECISIONS = [
   ["OQ-23","The complete consumables list and their bulk purchase rates","Covers, bands, stickers and labels were named; the list was called incomplete","Business Owner"],
   ["OQ-24","The customer-facing resolution window used in delay messages","Promising five minutes and missing it is worse than saying nothing","Business Owner"],
   ["OQ-25","Does alias search mean product name aliases, or location-based supplier alternatives?","Both readings appeared in the same review and produce different features","Owner + Tech Lead"],
+  ["OQ-26","How much promotion capability goes into Phase 1 — configuration only, or the conditional group offer too?","Three of the planned offers need no build; one needs new conditional logic","Owner + Tech Lead"],
+  ["OQ-27","Which launch offer is approved, and what is the per-community acquisition budget?","The approved offer determines both the build and the burn","Business Owner"],
 ];
 
 const RISKS = [
@@ -1125,6 +1194,113 @@ const NEW_RECAP = [
   ["Support","Someone has to answer what the system now raises. Admin in Phase 1, a team later.","s-sla"],
 ];
 
+/* ============ RELEASE 2.0 — from the 26 August call ============ */
+
+const REL2_OPS = [
+  ["Three delivery days a week, not seven","Tuesday, Thursday and Saturday (or Mon/Wed/Fri). Driven by transport reality, not demand. This changes the whole rhythm: aggregation runs three times a week, not daily, and each run is larger.","Changes 1.0"],
+  ["Two delivery windows","Morning 6:00–12:00 and evening 5:00–9:00. Routes start at 5–6am and expand outward as order count grows.","Closes OQ-09"],
+  ["Minimum order value ₹500","Value, not quantity. Half a kilo or ten kilos does not matter — the basket total has to reach ₹500. Explicitly settled after discussing per-customer and per-flat quantity minimums.","Closes OQ-05"],
+  ["Default 100 kg cap per product","Admin sets it per item and changes it any time. First-come-first-served against the cap: 10 accepted, then 20, then 50 — the next 50 kg order is refused and offered the 20 kg that remain.","Closes OQ-20"],
+  ["Show the remaining quantity live","\"Only 20 kilos left, order quickly\" — the Amazon pattern, explicitly requested. See the conflict noted below.","Changes 1.0"],
+  ["Procurement buffer above aggregated demand","Aggregate 170 kg, buy 190 kg. The extra covers spoilage and walk-up sales at the stall.","Extends 1.0"],
+  ["A physical stall inside the community","Surplus stock sits at a stall on delivery days for walk-up buying. This is a second sales channel, not just marketing — and it is not in the software model at all yet.","New, unmodelled"],
+  ["Cold chain split by product","Meat frozen in storage but delivered fresh and direct, morning slot only. Vegetables follow the normal route.","Closes OQ-15"],
+];
+
+const REL2_MONEY = [
+  ["Margin is 2–5%, and it moves inversely with price","At ₹10 a kilo, 5%. At ₹100 a kilo, 2%. Not the flat 10% assumed in 1.0, and nowhere near the 30% floated for meat.","Corrects 1.0"],
+  ["Margin applies to fully-loaded cost","Not just procurement. Procurement + packaging + delivery + labour + association fees. Materially wider than the consumables model in 1.0.","Extends 1.0"],
+  ["The customer sees a firm price before ordering","Price is published ahead of the order and cannot be revised after procurement. If tomato is ₹100 today, the customer is told ₹100 at the point of ordering.","Confirms 1.0"],
+  ["Premium delivery priced at ₹50","A split or out-of-window delivery costs the customer roughly ₹50 on top of a ₹100 standard charge.","Closes OQ-22"],
+  ["Packaging is a brand asset, not just a cost","Attractive packaging is worth ₹15–20 of perceived value per order. Traditional presentation — leaf wrapping was discussed — as a differentiator.","New"],
+];
+
+const REL2_DELIVERY = [
+  ["Two OTPs: one to start, one to close","The agent opens the handover with a start OTP. The customer inspects the package. Only then does the customer give the closing OTP, which closes the service and releases payment.","Extends 1.0"],
+  ["Inspect before you confirm","The customer is explicitly instructed to check the package against expectation before giving the second OTP. This is the quality gate, done at the doorstep.","New"],
+  ["No OTP close means escalation","An unclosed service escalates automatically — it feeds the same ladder built in 1.0.","Extends 1.0"],
+  ["OTP delivered by WhatsApp against the order ID","Same order ID across app and WhatsApp.","New"],
+  ["Damage: report same day, replaced next delivery","24-hour window. Replacement rather than refund by default.","Closes OQ-06"],
+  ["Meat and fish are not returnable","Stated flatly. Quality is settled at the doorstep, before the closing OTP.","Closes OQ-06"],
+];
+
+const REL2_CATALOG = [
+  ["Build the control panel first","Stated directly: the control panel comes before the customer app, because everything else is fed by it.","Changes build order"],
+  ["Catalog is off by default","Around 100 vegetables, leafy greens, ground vegetables, fruits and berries loaded as masters. Admin ticks what to actually sell. Anything unticked is invisible to the customer — not greyed out, absent.","Extends 1.0"],
+  ["Per-product unit and cap","Kilograms, dozens, litres, pieces — set per product, with the cap in that unit.","Extends 1.0"],
+  ["The system decides quantity, never a phone call","Distribution and delivery cannot alter a quantity. No verbal override, no last-minute adjustment by call. If the system says 100 kg, it is 100 kg.","Extends 1.0"],
+  ["Customer helpline as a named channel","A published support number alongside in-app support.","Extends 1.0"],
+];
+
+const REL2_MARKETING = [
+  {name:"Community stalls", cost:"₹3,000 per stall · ₹6,000 a week for two", conf:"~90%", note:"Rated the single most effective channel and the one to lead with. Association permission needed. Runs on the community's own market days. Doubles as a sales point, not only a sign-up desk."},
+  {name:"Association WhatsApp groups", cost:"₹0", conf:"~90%", note:"Reaches residents at their doorstep, effectively. Requires the association to be on side first — which is the same conversation as the stall permission."},
+  {name:"Sample-packet partnership", cost:"≈₹1,000 per month per 1,000 flats", conf:"Unproven", note:"A distributor already places sample packets — honey, milk — at every flat. Cheap reach, but the precedent discussed under-delivered on what was promised, and it may be tied to app downloads."},
+  {name:"Pamphlets and brochures", cost:"≈₹3,000 a month", conf:"Moderate", note:"Reinforcement between stalls. Carries the contact number and the coupon."},
+  {name:"Newspaper insert", cost:"≈₹6,000", conf:"~40%", note:"Weakest of the physical channels for the money. Listed but not recommended as a primary."},
+  {name:"Digital — Instagram, WhatsApp Status, YouTube Shorts", cost:"Organic free · paid variable", conf:"Second line", note:"Explicitly ranked SECOND, behind stalls. The reason is a real limitation: paid targeting reaches a city or an area, never a single gated community. Organic reach is not targetable at all."},
+];
+
+const REL2_PROMOS = [
+  ["Spend ₹500, get an item free","One kilo of a chosen product free above the ₹500 threshold. Matches the Founding-50 shape already modelled.","Closes OQ-27"],
+  ["Three items at a discounted price","A small bundle offered at a set price.","New"],
+  ["Free product introduction","New or unfamiliar products given free to build the habit — the marketing team decides which. Directly aimed at the leafy-vegetable problem, where customers feel no pull.","New"],
+  ["Coupon on the packet for next time","10% off the next order, printed on the packaging, valid three to six months. Repeat purchase, not acquisition.","New"],
+  ["Discount depth varies by category","Meat can carry a discount. Leafy vegetables need one to be noticed at all. A flat catalog-wide percentage was not what was asked for.","Confirms 1.0"],
+  ["A promotion function, separately staffed","Promotions run by a named person or team with their own admin access, not by whoever is on the control panel that day.","New role"],
+];
+
+const REL2_LAUNCH = [
+  ["Association permissions and stall setup","1–3 weeks of groundwork before anything is sold. Nothing starts until permission is in hand."],
+  ["Working model reviewed and signed off","Two weeks for the clickable model. Praneeth reviews it as the sign-off artifact, not the Word document."],
+  ["Launch weekend","Stall goes up. Fresh product on display. Sign-ups and first orders taken on the spot."],
+  ["Brochure and coupon follow","Printed material carries the contact number and the repeat coupon."],
+  ["Deliveries begin","September–October, on the three-day rhythm."],
+];
+
+const REL2_OVERLAP = [
+  ["Aggregation engine","Confirmed unchanged","The roll-up and per-flat decomposition were re-walked and accepted as built in 1.0.","same"],
+  ["Six operational roles","Confirmed, plus one","Same role split. Promotions added as a separately staffed function.","extend"],
+  ["Consumables costing","Widened","1.0 costed covers, bands, stickers and labels. 2.0 puts labour, transport and association fees into the same loaded cost base.","extend"],
+  ["Margin configuration","Values corrected","1.0 modelled 10% on vegetables and 30% on meat. 2.0 says 2–5%, inversely scaled to price. Every margin illustration in this document needs restating.","conflict"],
+  ["Stock thresholds","Confirmed and valued","1.0 built the mechanism. 2.0 sets the default at 100 kg and requires the remaining quantity shown live.","extend"],
+  ["Out-of-stock display","Direct conflict","1.0 recommended a quiet indicator and explicitly warned against scarcity pressure. 2.0 asks for the Amazon pattern — \"only 20 kilos left, order quickly\".","conflict"],
+  ["Premium delivery","Confirmed and priced","Mechanism unchanged. Uplift set at about ₹50.","extend"],
+  ["SLA escalation","Confirmed, new trigger","The ladder stands. An unclosed delivery OTP becomes an additional trigger.","extend"],
+  ["Support","Confirmed, widened","Ticket queue stands. A published helpline number is added, and support must be fed by system updates rather than phone calls.","extend"],
+  ["Slot engine","Reshaped","1.0 assumed daily next-day slots. 2.0 fixes three delivery days a week and two fixed windows. The feasibility logic survives; the calendar underneath it does not.","conflict"],
+  ["Promotions (8.19)","Confirmed and expanded","The mechanism drafted in 1.0 covers the ₹500 free item and the category-limited discount. The repeat coupon and free-product introduction are new.","extend"],
+  ["Marketing","Substantially expanded","1.0 costed four physical channels. 2.0 adds digital, the sample-packet partnership, newspaper, and real association pricing.","extend"],
+  ["Community stall as a sales channel","Not modelled at all","Walk-up selling from surplus stock is a second revenue channel with its own stock, pricing and reconciliation. Nothing in the SRS covers it.","gap"],
+];
+
+const ANSWERED = {
+  "OQ-05":"₹500 minimum order VALUE, not quantity",
+  "OQ-06":"Damage reported same day, replaced next delivery, 24h window. Meat and fish not returnable",
+  "OQ-09":"Three delivery days a week · morning 6–12 and evening 5–9",
+  "OQ-15":"Meat frozen in storage, delivered fresh and direct, morning only",
+  "OQ-20":"100 kg default cap per product, admin-configurable per item",
+  "OQ-22":"Premium uplift ≈₹50 on a ₹100 standard delivery charge",
+  "OQ-27":"₹500 spend → one item free · plus a 10% repeat coupon on the packet",
+};
+
+const NEW_DECISIONS = [
+  ["OQ-28","Is the community stall a permanent sales channel, or launch-only?","It sells surplus stock to walk-ups. That needs its own stock, pricing and cash reconciliation — none of which the SRS covers","Business Owner"],
+  ["OQ-29","Is ₹6,000 a week for stall space an ongoing cost per community?","At 5% margin this single line needs roughly 84 orders every delivery day just to break even — see the arithmetic","Business Owner"],
+  ["OQ-30","Does 2–5% on fully-loaded cost actually clear the fixed costs?","Margin was quoted on a base that now includes labour, transport and association fees. The percentage may not survive that widening","Owner + Tech Lead"],
+  ["OQ-31","Out-of-stock display — quiet indicator or scarcity pressure?","1.0 recommended quiet; 2.0 asked for the Amazon pattern. Health-conscious buyers notice pressure tactics","Business Owner"],
+  ["OQ-32","Does digital advertising run at all before three communities are live?","Paid targeting cannot reach one gated community, so spend leaks outside the serviceable area","Business Owner"],
+];
+
+const STALL_MATH = [
+  ["Stall cost, one community","₹6,000 / week","Two stalls at ₹3,000",""],
+  ["Per month","₹26,000","4.33 weeks",""],
+  ["Revenue needed at 5% margin","≈₹5,46,000","Margin must cover the fee before anything else",""],
+  ["Delivery days per month","13","Three a week",""],
+  ["Revenue needed per delivery day","≈₹42,000","",""],
+  ["Orders needed per delivery day","≈84","At the ₹500 minimum order value","base"],
+];
+
 
 /* ---------- rail ---------- */
 const NAV=[
@@ -1216,14 +1392,18 @@ document.getElementById('nchips').addEventListener('click',e=>{
 renderNfr();
 
 /* ---------- decisions + freeze meter ---------- */
-const closed=new Set();
-document.getElementById('decisions').innerHTML=DECISIONS.map(([id,q,why,who])=>
-  '<label class="dec" data-id="'+id+'"><input type="checkbox" aria-label="Mark '+id+' closed"><code>'+id+
-  '</code><b>'+q+'<small>'+why+'</small></b><span>'+who+'</span></label>').join('');
+const ALL_DECISIONS=[...DECISIONS,...NEW_DECISIONS];
+const closed=new Set(Object.keys(ANSWERED));
+document.getElementById('decisions').innerHTML=ALL_DECISIONS.map(([id,q,why,who])=>{
+  const ans=ANSWERED[id];
+  return '<label class="dec'+(ans?' closed answered':'')+'" data-id="'+id+'">'+
+  '<input type="checkbox" '+(ans?'checked':'')+' aria-label="Mark '+id+' closed"><code>'+id+
+  '</code><b><span class="q">'+q+'</span><small>'+why+'</small>'+(ans?'<span class="ans">&#10003; '+ans+'</span>':'')+'</b><span>'+who+'</span></label>';
+}).join('');
 
 function updateMeter(){
-  const open=DECISIONS.length-closed.size;
-  const pct=Math.round(closed.size/DECISIONS.length*100);
+  const open=ALL_DECISIONS.length-closed.size;
+  const pct=Math.round(closed.size/ALL_DECISIONS.length*100);
   const num=document.getElementById('mNum');
   num.textContent=open===0?'Ready':open;
   num.classList.toggle('done',open===0);
@@ -1233,7 +1413,7 @@ function updateMeter(){
   const note=document.getElementById('freezeNote');
   note.innerHTML=open===0
     ?'<p><b>Ready to freeze.</b> Every decision is closed. From here, changes go through change control: raised in writing against a requirement ID, impact-assessed, approved, and versioned.</p>'
-    :'<p><b>Not yet frozen.</b> '+open+' decision'+(open===1?'':'s')+' still open. Until '+(open===1?'it closes':'they close')+', estimates are provisional.</p>';
+    :'<p><b>Not yet frozen.</b> '+open+' of '+ALL_DECISIONS.length+' decisions still open. The 26 August call answered seven and raised five new ones \u2014 <b>OQ-29</b>, the stall economics, is the one that could change the business case rather than the build.</p>';
 }
 document.getElementById('decisions').addEventListener('change',e=>{
   const row=e.target.closest('.dec'); if(!row)return;
@@ -1346,6 +1526,31 @@ document.getElementById('promoneeds').innerHTML=PROMO_NEEDS.map(([t,d],i)=>
 
 document.getElementById('recap').innerHTML=NEW_RECAP.map(([n,d,link])=>
   '<div class="recaprow"><b>'+n+'</b><span>'+d+'</span><a href="#'+link+'">Full detail</a></div>').join('');
+
+/* ---------- release 2.0 ---------- */
+const frows=a=>a.map(([t,d,tag])=>
+  '<div class="frow"><div><b>'+t+'</b><p>'+d+'</p></div>'+
+  '<span class="tag '+(tag.toLowerCase().includes('conflict')||tag.toLowerCase().includes('corrects')||tag.toLowerCase().includes('changes')?'conflict':
+     tag.toLowerCase().includes('new')||tag.toLowerCase().includes('gap')||tag.toLowerCase().includes('unmodelled')?'new':'extend')+'">'+tag+'</span></div>').join('');
+
+document.getElementById('r2ops').innerHTML=frows(REL2_OPS);
+document.getElementById('r2money').innerHTML=frows(REL2_MONEY);
+document.getElementById('r2del').innerHTML=frows(REL2_DELIVERY);
+document.getElementById('r2cat').innerHTML=frows(REL2_CATALOG);
+document.getElementById('r2promo').innerHTML=frows(REL2_PROMOS);
+
+document.getElementById('r2mkt').innerHTML=REL2_MARKETING.map(c=>
+  '<div class="chan"><div class="chan-top"><b>'+c.name+'</b><span class="chan-cost">'+c.cost+'</span></div>'+
+  '<div class="chan-setup">Confidence: '+c.conf+'</div><p>'+c.note+'</p></div>').join('');
+
+document.getElementById('stallmath').innerHTML=STALL_MATH.map(([l,v,n])=>
+  '<div class="ledrow"><span>'+l+(n?'<small>'+n+'</small>':'')+'</span><b>'+v+'</b></div>').join('');
+
+document.getElementById('r2launch').innerHTML=REL2_LAUNCH.map(([t,d],i)=>
+  '<div class="step"><em>'+String(i+1).padStart(2,'0')+'</em><b>'+t+'</b><span>'+d+'</span></div>').join('');
+
+document.getElementById('overlap').innerHTML=REL2_OVERLAP.map(([area,verdict,detail,kind])=>
+  '<div class="ovrow"><b>'+area+'</b><span class="tag '+kind+'">'+verdict+'</span><span>'+detail+'</span></div>').join('');
 
 /* ---------- scrollspy ---------- */
 const links=[...document.querySelectorAll('.rail a')];
